@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--radius: 0.5rem;
+}
+
+@layer base {
+	html {
+		@apply text-[15px];
+	}
+	body {
+		@apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+	}
+	/* Tauri drag regions (safe for web too) */
+	.app-drag {
+		-webkit-app-region: drag;
+		app-region: drag;
+	}
+	.app-no-drag {
+		-webkit-app-region: no-drag;
+		app-region: no-drag;
+	}
+}
+
+@layer utilities {
+	.text-muted-foreground {
+		@apply text-neutral-500 dark:text-neutral-400;
+	}
+	.bg-muted {
+		@apply bg-neutral-100 dark:bg-neutral-800;
+	}
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+	.no-scrollbar {
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+}
+
+@layer components {
+	.card {
+		@apply rounded-lg border bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900;
+	}
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm font-medium shadow-sm transition-colors hover:bg-neutral-50 disabled:pointer-events-none disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:bg-neutral-800;
+	}
+	.btn-primary {
+		@apply btn border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400;
+	}
+	.btn-secondary {
+		@apply btn;
+	}
+	.input {
+		@apply rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm leading-tight dark:border-neutral-800 dark:bg-neutral-900;
+	}
+}
