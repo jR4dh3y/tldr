@@ -1,9 +1,13 @@
 import path from "node:path";
 import fs from "node:fs";
 import fsp from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import type { StoredMessage } from "./state.js";
 
-export const DATA_DIR = path.resolve(process.cwd(), "data");
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+export const DATA_DIR = path.resolve(__dirname, "..", "data");
 
 export function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) {

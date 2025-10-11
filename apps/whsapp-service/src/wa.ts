@@ -25,6 +25,10 @@ function detectPuppeteer(): any {
       "/usr/bin/google-chrome",
       "/usr/bin/chromium",
       "/usr/bin/chromium-browser",
+      "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+      "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+      "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
     ];
     const found = candidates.find((p) => fs.existsSync(p));
     if (found) {
@@ -32,7 +36,7 @@ function detectPuppeteer(): any {
       console.log("Auto-detected Chromium/Chrome:", found);
     } else {
       console.log(
-        "No PUPPETEER_EXECUTABLE_PATH set and no Chromium found. To download Chromium, run 'pnpm -C whsapp-service approve-builds'; or set PUPPETEER_EXECUTABLE_PATH to your browser path."
+        "No local Chromium/Chrome detected. Install Chrome/Edge or set PUPPETEER_EXECUTABLE_PATH to your browser executable before starting the service."
       );
     }
   }
@@ -74,8 +78,8 @@ client.on("message", async (msg: Message) => {
     const chat = await msg.getChat();
     if (!chat.isGroup) return;
     const chatId = chat.id._serialized;
-  const entry = toEntry(chatId, msg);
-  appendMessageToFile(chatId, entry);
+    const entry = toEntry(chatId, msg);
+    appendMessageToFile(chatId, entry);
   } catch (e) {
     console.error("Error handling message", e);
   }
@@ -99,7 +103,7 @@ export async function fetchRecent(chatId: string, limit = 50, sinceMs?: number) 
     const chat = await client.getChatById(chatId);
     const msgs = await (chat as any).fetchMessages({ limit });
     let entries = msgs.map((m: any) => toEntry(chatId, m));
-  if (sinceMs) entries = entries.filter((e: StoredMessage) => e.timestamp >= sinceMs);
+    if (sinceMs) entries = entries.filter((e: StoredMessage) => e.timestamp >= sinceMs);
     // this is a read-only fallback
     return entries;
   } catch (e) {

@@ -5,7 +5,8 @@
   "packageManager": "pnpm@10.17.1",
   "type": "module",
   "scripts": {
-    "dev": "turbo run dev --parallel",
+    "dev": "node ./scripts/dev.mjs",
+    "dev:turbo": "turbo run dev --parallel",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",

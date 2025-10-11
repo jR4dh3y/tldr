@@ -78,12 +78,12 @@ export function createServer() {
     const id = req.params.id;
     const { clearAfter = false, model, apiKey } = req.body || {};
     const sinceMs = sinceHoursMs(24);
-    let msgs = await fetchRecent(id, 500, sinceMs);
+    const msgs = await fetchRecent(id, 500, sinceMs);
     try {
-  const groupName = await getGroupName(id);
-  const opts: any = { model, apiKey };
-  if (groupName) opts.groupName = groupName;
-  const summary = await summarizeConversation(msgs as any, opts);
+      const groupName = await getGroupName(id);
+      const opts: Record<string, unknown> = { model, apiKey };
+      if (groupName) opts.groupName = groupName;
+      const summary = await summarizeConversation(msgs as any, opts);
       if (clearAfter) {
         await trySendSeen(id);
       }
@@ -97,10 +97,9 @@ export function createServer() {
   try {
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
-    // dist is at repo root; this file is whsapp-service/src/server.ts
-    const webDist = path.resolve(__dirname, "../../dist");
+    // Serve the built web app that now lives under apps/web/dist
+    const webDist = path.resolve(__dirname, "..", "..", "web", "dist");
     app.use(express.static(webDist));
-    // SPA fallback for non-API routes
     app.get(/^(?!\/api\/|\/status|\/qr|\/groups).*/, (_req, res) => {
       res.sendFile(path.join(webDist, "index.html"));
     });
